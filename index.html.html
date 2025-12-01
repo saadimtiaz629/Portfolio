@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saad Imtiaz | AI-Powered YouTube Strategist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite;
+            border-radius: 50%;
+        }
+
+        .bg-animation span:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .bg-animation span:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .bg-animation span:nth-child(4) { left: 40%; animation-delay: 6s; }
+        .bg-animation span:nth-child(5) { left: 50%; animation-delay: 8s; }
+        .bg-animation span:nth-child(6) { left: 60%; animation-delay: 10s; }
+        .bg-animation span:nth-child(7) { left: 70%; animation-delay: 12s; }
+        .bg-animation span:nth-child(8) { left: 80%; animation-delay: 14s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); }
+            50% { transform: translateY(-100vh) scale(1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4ecdc4;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content .subtitle {
+            font-size: 28px;
+            color: #4ecdc4;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-content .tagline {
+            font-size: 18px;
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a6f);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #4ecdc4;
+        }
+
+        .btn-secondary:hover {
+            background: #4ecdc4;
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #4ecdc4;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            border-color: #4ecdc4;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.2);
+        }
+
+        .skill-category h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #4ecdc4;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 10px 0;
+            color: #ddd;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            transition: all 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: #4ecdc4;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            position: relative;
+        }
+
+        .video-info {
+            padding: 25px;
+        }
+
+        .video-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #4ecdc4;
+        }
+
+        .video-info p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: #4ecdc4;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #4ecdc4;
+        }
+
+        .project-content p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(78, 205, 196, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #4ecdc4;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            fill: #4ecdc4;
+        }
+
+        .contact-item a {
+            color: #4ecdc4;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .contact-item a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(78, 205, 196, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .social-icon:hover {
+            background: #4ecdc4;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(15, 12, 41, 0.8);
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content .subtitle {
+                font-size: 20px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav>
+        <div class="logo">SAAD IMTIAZ</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Saad Imtiaz</h1>
+            <div class="subtitle">YouTube Automation & AI Content Specialist</div>
+            <p class="tagline">Transforming YouTube channels through cutting-edge AI automation, strategic content creation, and data-driven growth strategies. I don't just edit videos—I build automated content systems that scale.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Hire Me</a>
+                <a href="#projects" class="btn btn-secondary">View My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm a <span class="highlight">BBA Marketing graduate</span> turned YouTube automation specialist who combines business strategy with cutting-edge AI technology to create high-performing content systems.</p>
+                <p>With <span class="highlight">3 years of e-commerce experience</span> on Amazon and Instagram, I understand what drives conversions and engagement. Now, I apply that same data-driven mindset to YouTube channel growth and management.</p>
+                <p>My specialty? Leveraging advanced AI tools for image generation, video creation, and voice synthesis to create <span class="highlight">professional, scalable content</span> that resonates with audiences and drives measurable results.</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">2+</div>
+                    <div class="stat-label">Educational Channels Managed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3 Years</div>
+                    <div class="stat-label">E-commerce Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">AI Tools Mastered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">My Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>🎬 Video Production</h3>
+                <ul class="skill-list">
+                    <li>Advanced Video Editing (CapCut)</li>
+                    <li>Script Writing & Storytelling</li>
+                    <li>Animation Videos</li>
+                    <li>Thumbnail Design (Canva)</li>
+                    <li>Visual Effects & Transitions</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>🤖 AI Automation</h3>
+                <ul class="skill-list">
+                    <li>AI Prompting & Optimization</li>
+                    <li>AI Video Generation Tools</li>
+                    <li>AI Voice Synthesis & Cloning</li>
+                    <li>AI Image Generation</li>
+                    <li>Automated Content Workflows</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>📊 Channel Management</h3>
+                <ul class="skill-list">
+                    <li>YouTube Strategy & Growth</li>
+                    <li>SEO & Analytics</li>
+                    <li>Content Calendar Planning</li>
+                    <li>Audience Engagement</li>
+                    <li>Monetization Optimization</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>💼 Business Background</h3>
+                <ul class="skill-list">
+                    <li>BBA Marketing</li>
+                    <li>Amazon Private Label</li>
+                    <li>Instagram E-commerce</li>
+                    <li>Market Research</li>
+                    <li>Brand Development</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Video Showcase</h2>
+        <p style="text-align: center; color: #ddd; margin-bottom: 50px; font-size: 18px;">Diverse AI-powered content across multiple niches - from storytelling to news, cooking to celebrity coverage</p>
+        
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                    📹
+                </div>
+                <div class="video-info">
+                    <h3>AI Vlog Production</h3>
+                    <p>Creative vlog content powered by AI video generation and editing</p>
+                    <div class="project-tags">
+                        <span class="tag">Vlogging</span>
+                        <span class="tag">AI Video</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1oxntFJd4z2dTv8EcrTAj36GcW5AHfyKQ/view" target="_blank" class="btn btn-secondary" style="margin-top: 15px; display: inline-block; padding: 10px 20px; font-size: 14px;">Watch Video</a>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                    🐱
+                </div>
+                <div class="video-info">
+                    <h3>AI Storytelling - Cat Story</h3>
+                    <p>Engaging narrative content with AI-generated visuals and voiceover</p>
+                    <div class="project-tags">
+                        <span class="tag">Storytelling</span>
+                        <span class="tag">Animation</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1R2dyj7lhwd-Ag9q1kR2VJrWOChj2jIQp/view" target="_blank" class="btn btn-secondary" style="margin-top: 15px; display: inline-block; padding: 10px 20px; font-size: 14px;">Watch Video</a>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                    🍳
+                </div>
+                <div class="video-info">
+                    <h3>Cooking Content</h3>
+                    <p>Food niche video production with AI automation workflow</p>
+                    <div class="project-tags">
+                        <span class="tag">Food/Lifestyle</span>
+                        <span class="tag">AI Production</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1_ITk8BJ8Xv2eS-73H-kbG0nWj6nx7trT/view" target="_blank" class="btn btn-secondary" style="margin-top: 15px; display: inline-block; padding: 10px 20px; font-size: 14px;">Watch Video</a>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                    🗳️
+                </div>
+                <div class="video-info">
+                    <h3>Politics News Coverage</h3>
+                    <p>Current affairs content with professional thumbnail design</p>
+                    <div class="project-tags">
+                        <span class="tag">News</span>
+                        <span class="tag">Politics</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                        <a href="https://drive.google.com/file/d/1RcGFq6M3VJgR_EsNAez-LWJSe5E8S99h/view" target="_blank" class="btn btn-secondary" style="padding: 10px 20px; font-size: 14px;">Watch Video</a>
+                        <a href="https://drive.google.com/file/d/1bK6xRR_Bl1fFe5on6VefNIWlGmfT1ldk/view" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">View Thumbnail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                    ⭐
+                </div>
+                <div class="video-info">
+                    <h3>Celebrity Content</h3>
+                    <p>Entertainment niche with eye-catching thumbnail design</p>
+                    <div class="project-tags">
+                        <span class="tag">Entertainment</span>
+                        <span class="tag">Celebrity</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                        <a href="https://drive.google.com/file/d/1jOm0ieTXOp9T5o-BBZwsvfSqeJO6Mpgv/view" target="_blank" class="btn btn-secondary" style="padding: 10px 20px; font-size: 14px;">Watch Video</a>
+                        <a href="https://drive.google.com/file/d/1a9oKu0KCr5FdCWiZAg-mLiX4gzGw1CFp/view" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">View Thumbnail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #434343 0%, #000000 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                    ⚖️
+                </div>
+                <div class="video-info">
+                    <h3>CourtRoom Cases</h3>
+                    <p>Legal documentary-style content with professional presentation</p>
+                    <div class="project-tags">
+                        <span class="tag">Legal</span>
+                        <span class="tag">Documentary</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                        <a href="https://drive.google.com/file/d/1Rb5MnMnHLfOmmnZEKcZVj0fkQQFqNGyG/view" target="_blank" class="btn btn-secondary" style="padding: 10px 20px; font-size: 14px;">Watch Video</a>
+                        <a href="https://drive.google.com/file/d/1w6g5bJNEiFsA_54weGsI3bXKIGXEICMk/view" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">View Thumbnail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px; padding: 40px; background: rgba(255, 255, 255, 0.05); border-radius: 20px; border: 1px solid rgba(78, 205, 196, 0.2);">
+            <h3 style="font-size: 24px; margin-bottom: 20px; color: #4ecdc4; text-align: center;">Additional Expertise</h3>
+            <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 48px; margin-bottom: 15px;">🎨</div>
+                    <h4 style="font-size: 20px; margin-bottom: 10px; color: #fff;">AI Workflow Design</h4>
+                    <p style="color: #ccc;">Efficient automation systems for scalable content production</p>
+                </div>
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 48px; margin-bottom: 15px;">🛒</div>
+                    <h4 style="font-size: 20px; margin-bottom: 10px; color: #fff;">E-commerce Background</h4>
+                    <p style="color: #ccc;">3 years managing Amazon & Instagram sales with proven results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <a href="mailto:saadimtiaz629@gmail.com">saadimtiaz629@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <a href="https://wa.me/923149608914" target="_blank">+92 314 9608914 (WhatsApp)</a>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="mailto:saadimtiaz629@gmail.com" class="social-icon" title="Send Email">✉️</a>
+                <a href="https://wa.me/923149608914" target="_blank" class="social-icon" title="WhatsApp Chat">💬</a>
+                <a href="https://www.linkedin.com" target="_blank" class="social-icon" title="LinkedIn Profile">💼</a>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="mailto:saadimtiaz629@gmail.com" class="btn btn-primary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Saad Imtiaz. All rights reserved. | Built with passion and AI 🚀</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-category, .project-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
